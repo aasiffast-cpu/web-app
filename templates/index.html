@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>All Contacts</h1>
+{% if contacts %}
+<table>
+    <tr>
+        <th>Name</th><th>Email</th><th>Phone</th><th>Actions</th>
+    </tr>
+    {% for contact in contacts %}
+    <tr>
+        <td>{{ contact['name'] }}</td>
+        <td>{{ contact['email'] }}</td>
+        <td>{{ contact['phone'] }}</td>
+        <td>
+            <a href="{{ url_for('edit', id=contact['id']) }}">Edit</a> |
+            <a href="{{ url_for('delete', id=contact['id']) }}" onclick="return confirm('Delete this contact?');">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No contacts found. <a href="{{ url_for('add') }}">Add one</a>.</p>
+{% endif %}
+{% endblock %}
